@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174b83">
+  <title>CrowdClock · SR University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css?v=3">
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to dashboard</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="CrowdClock home">
+        <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M18 9v9l6 4"/><path d="M7 7l3 3M29 7l-3 3"/></svg></span>
+        <span class="brand-name">crowd<span>clock</span></span><span class="brand-campus">SRU</span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item selected" href="#overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Event overview</span><i></i></a>
+        <a class="nav-item" href="#zones"><svg viewBox="0 0 24 24"><path d="M4 5.5 12 2l8 3.5v13L12 22l-8-3.5z"/><path d="m4 5.5 8 4 8-4M12 9.5V22"/></svg><span>Zones &amp; gates</span></a>
+        <a class="nav-item" href="#alerts"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alerts</span><b class="nav-count" id="side-alert-count">0</b></a>
+        <a class="nav-item" href="#reports" id="reports-nav"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg><span>Reports</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="campus-address" href="https://sru.edu.in/" target="_blank" rel="noopener noreferrer" aria-label="Open SR University official website"><span class="campus-pin">⌖</span><div><strong>SR University</strong><small>Ananthasagar · Warangal</small></div></a>
+        <div class="data-note"><span class="note-icon">i</span><div><strong>Student project</strong><p>Independent prototype · not an official SR University service.</p></div></div>
+        <div class="sidebar-user"><div class="avatar">OP</div><div><strong id="operator-label">Event operator</strong><small id="operator-status">Sign-in required</small></div><button class="signout-button" id="signout-button" type="button" hidden>Sign out</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="overview" tabindex="-1">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>SR UNIVERSITY</span><span class="crumb-slash">/</span><strong>CAMPUS OPERATIONS</strong></div>
+        <div class="topbar-actions">
+          <label class="event-select-wrap"><span class="sr-only">Select event</span><svg viewBox="0 0 24 24"><path d="M8 2v4m8-4v4M4 9h16M5 4h14a1 1 0 0 1 1 1v15H4V5a1 1 0 0 1 1-1Z"/></svg><select id="event-select" aria-label="Select event"></select><span class="select-chevron">⌄</span></label>
+          <button class="button button-light" id="export-button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span>Export</span></button>
+          <button class="delete-event-button" id="delete-event-button" title="Delete selected event" aria-label="Delete selected event"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>
+          <button class="button button-dark" id="new-event-button"><span class="plus">+</span> New event</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-intro">
+          <div><div class="eyebrow"><span class="live-dot"></span> CROWD &amp; QUEUE SNAPSHOT</div><h1>Make room for <em>what matters.</em></h1><p class="intro-copy">A clear, campus-focused view of event attendance, busy areas, and wait times.</p></div>
+          <div class="live-meta"><span class="live-pill manual-pill"><span></span> Manual updates</span><span class="updated-label">Updated <time id="last-updated">—</time></span><button id="refresh-button" class="refresh-button" aria-label="Refresh dashboard"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg></button></div>
+        </section>
+
+        <aside class="prototype-notice" aria-label="Project and campus safety notice">
+          <span class="notice-mark" aria-hidden="true">i</span>
+          <div><strong>Independent student prototype</strong><p>CrowdClock is not an official SR University service. Follow approved event and campus safety procedures; record aggregate counts only, with no names or student IDs.</p></div>
+          <nav class="notice-links" aria-label="SR University references"><a href="https://sru.edu.in/code_of_conduct.php" target="_blank" rel="noopener noreferrer">Code of Conduct <span aria-hidden="true">↗</span></a><a href="https://www.sru.edu.in/sruadmissions/Login/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy <span aria-hidden="true">↗</span></a></nav>
+        </aside>
+
+        <section class="event-context" id="event-context" aria-label="Selected SR University event details">
+          <div class="event-context-brand"><span class="sru-shield">SRU</span><div><small>SR UNIVERSITY · WARANGAL</small><strong id="event-context-name">Loading campus event…</strong></div></div>
+          <div class="event-context-info"><span class="category-chip" id="event-category">CAMPUS EVENT</span><span class="event-context-detail" id="event-context-detail">Venue · school · schedule</span></div>
+          <div class="event-context-expected"><small>EXPECTED ATTENDANCE</small><strong id="expected-attendance">—</strong><div class="expected-progress"><span id="expected-progress-bar"></span></div><em id="expected-progress-text">— on site</em></div>
+          <span class="schedule-status upcoming" id="schedule-status">UPCOMING</span>
+          <button class="edit-event-button" id="edit-event-button" aria-label="Edit selected event">Edit details</button>
+        </section>
+
+        <section class="metric-grid" aria-label="Event crowd summary">
+          <article class="metric-card metric-people"><div class="metric-top"><span class="metric-label">PEOPLE INSIDE</span><span class="metric-icon violet"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></svg></span></div><div class="metric-value" id="people-count">—</div><div class="metric-foot"><span class="metric-helper">Across all monitored zones</span><span class="metric-trend" id="crowd-trend">REPORTED</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">SITE CAPACITY</span><span class="metric-icon lime"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M2 20h20"/></svg></span></div><div class="metric-value"><span id="capacity-percent">—</span><small>%</small></div><div class="capacity-track"><span id="capacity-bar"></span></div><div class="metric-foot"><span class="metric-helper"><b id="capacity-used">—</b> of <b id="capacity-total">—</b> people</span><span class="metric-tag" id="capacity-state">—</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">IN QUEUES</span><span class="metric-icon amber"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 10h13M4 15h16M7 20h13"/><circle cx="4" cy="10" r="1"/><circle cx="4" cy="20" r="1"/></svg></span></div><div class="metric-value" id="queue-count">—</div><div class="metric-foot"><span class="metric-helper">Waiting across all zones</span><span class="metric-trend soft" id="queue-note">QUEUE WATCH</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">AVERAGE WAIT</span><span class="metric-icon coral"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="metric-value"><span id="wait-count">—</span><small>min</small></div><div class="metric-foot"><span class="metric-helper">Weighted across active queues</span><span class="metric-trend soft" id="wait-state">—</span></div></article>
+        </section>
+
+        <section class="middle-grid">
+          <article class="panel movement-panel">
+            <div class="panel-heading"><div><div class="section-kicker">CROWD MOVEMENT</div><h2>People on site</h2></div><div class="chart-legend"><span class="legend-mark"></span> People inside <span class="legend-period">RECENT UPDATES</span></div></div>
+            <div class="chart-area"><div class="chart-y-labels"><span id="chart-y-top">—</span><span id="chart-y-mid">—</span><span>0</span></div><svg class="crowd-chart" id="crowd-chart" viewBox="0 0 720 180" preserveAspectRatio="none" role="img" aria-label="Recent people inside trend"><defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8c78ff" stop-opacity=".2"/><stop offset="1" stop-color="#8c78ff" stop-opacity="0"/></linearGradient></defs><path class="chart-gridline" d="M0 22H720M0 90H720M0 158H720"/><path id="chart-area-path" class="chart-area-fill" d=""/><path id="chart-line" class="chart-line" d=""/><circle id="chart-point" r="4.5" cx="0" cy="0"/></svg></div>
+            <div class="chart-x-labels" id="chart-x-labels"><span>Earlier</span><span>Now</span></div>
+            <div class="chart-foot"><span><span class="pulse-mini"></span> Updates appear as staff report them</span><span id="chart-change">—</span></div>
+          </article>
+          <article class="panel alerts-panel" id="alerts">
+            <div class="panel-heading"><div><div class="section-kicker">NEEDS ATTENTION</div><h2>Alerts <span class="alert-count" id="alert-count">0</span></h2></div><span class="alert-status"><i></i> FROM REPORTS</span></div>
+            <div class="alerts-list" id="alerts-list"></div>
+            <div class="alert-empty" id="alert-empty"><span class="empty-check">✓</span><strong>All clear for now</strong><span>No capacity or wait-time alerts.</span></div>
+            <div class="panel-bottom-note"><span class="small-shield">✳</span> Prototype thresholds: capacity at 80%+ or reported wait at 20+ min</div>
+          </article>
+        </section>
+
+        <section class="zones-section" id="zones">
+          <div class="zones-heading"><div><div class="section-kicker">ON THE GROUND</div><h2>Zone pulse <span id="zone-total" class="subtle-count">0 zones</span></h2></div><div class="zones-actions"><div class="status-key"><span class="key-item"><i class="key-steady"></i> Steady</span><span class="key-item"><i class="key-busy"></i> Busy</span><span class="key-item"><i class="key-critical"></i> At capacity</span></div><button class="button button-outline" id="new-zone-button"><span class="plus">+</span> Add zone</button></div></div>
+          <div class="zone-grid" id="zone-grid"></div>
+          <div class="empty-zones" id="empty-zones" hidden><div class="empty-illustration">⌖</div><strong>No zones on the board yet</strong><span>Add a gate, stage, food area, or any place you want to monitor.</span><button class="button button-dark" id="empty-add-zone">+ Add your first zone</button></div>
+        </section>
+
+        <footer class="page-footer"><span>© CrowdClock · Independent student project · Not an official university service</span><span>Ananthasagar, Hasanparthy, Warangal, Telangana</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="event-modal">
+    <form method="dialog" id="event-form" class="modal-card">
+      <div class="modal-head"><div><span class="modal-symbol">✳</span><div class="section-kicker">SRU EVENT SETUP</div><h2 id="event-form-title">Create a campus event</h2></div><button type="button" class="modal-close" data-close="event-modal" aria-label="Close">×</button></div>
+      <p class="modal-copy">Add the event schedule and the SRU school or team hosting it.</p>
+      <label class="field-label" for="event-name">Event name</label><input class="text-field" id="event-name" name="name" placeholder="e.g. Student Innovation Expo" required maxlength="120">
+      <div class="field-row"><div><label class="field-label" for="event-venue">Campus venue</label><input class="text-field" id="event-venue" name="venue" list="campus-venues" placeholder="Choose or enter a venue" required maxlength="160"><datalist id="campus-venues"><option value="SRiX Auditorium"><option value="SR University Campus Grounds"><option value="Main Campus Entrance"><option value="Library Block"><option value="School of Engineering"><option value="School of Business"></datalist></div><div><label class="field-label" for="event-date">Event date</label><input class="text-field" id="event-date" name="eventDate" type="date" required></div></div>
+      <div class="field-row"><div><label class="field-label" for="event-category-select">Event category</label><select class="text-field" id="event-category-select" name="category" required><option>Academic &amp; innovation</option><option>Cultural</option><option>Sports</option><option>Career &amp; industry</option><option>Admissions</option><option>Alumni</option><option>Community</option><option>Other</option></select></div><div><label class="field-label" for="event-school">Organizing school / team</label><select class="text-field" id="event-school" name="organizingSchool" required><option>University-wide</option><option>School of Computer Science &amp; Artificial Intelligence</option><option>School of Engineering</option><option>Astra School of Business</option><option>School of Agriculture</option><option>School of Sciences and Humanities</option><option>School of Design</option><option>Student Affairs</option><option>Alumni Relations</option></select></div></div>
+      <div class="field-row three-fields"><div><label class="field-label" for="event-start">Doors / start</label><input class="text-field" id="event-start" name="startTime" type="time" required></div><div><label class="field-label" for="event-end">End time</label><input class="text-field" id="event-end" name="endTime" type="time" required></div><div><label class="field-label" for="event-expected">Expected people</label><input class="text-field" id="event-expected" name="expectedAttendance" type="number" min="1" max="1000000" placeholder="1500" required></div></div>
+      <div class="modal-actions"><button type="button" class="button button-light" data-close="event-modal">Cancel</button><button class="button button-dark" id="event-submit-button" type="submit">Create event <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="zone-modal">
+    <form method="dialog" id="zone-form" class="modal-card">
+      <div class="modal-head"><div><span class="modal-symbol zone-symbol">⌖</span><div class="section-kicker">ZONE SETUP</div><h2>Add a monitored zone</h2></div><button type="button" class="modal-close" data-close="zone-modal" aria-label="Close">×</button></div>
+      <p class="modal-copy">Choose a campus location your team will recognize and set its safe occupancy capacity.</p>
+      <label class="field-label" for="zone-name">Campus location / zone</label><input class="text-field" id="zone-name" name="name" list="zone-suggestions" placeholder="e.g. SRiX Auditorium" required maxlength="100"><datalist id="zone-suggestions"><option value="SRiX Auditorium"><option value="Main Entrance"><option value="Library Block"><option value="Food Court"><option value="Central Courtyard"><option value="Campus Parking"></datalist>
+      <label class="field-label" for="zone-capacity">Safe capacity <span class="field-hint">people</span></label><input class="text-field" id="zone-capacity" name="capacity" type="number" min="1" max="100000" placeholder="500" required>
+      <div class="modal-actions"><button type="button" class="button button-light" data-close="zone-modal">Cancel</button><button class="button button-dark" type="submit">Add zone <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="update-modal">
+    <form method="dialog" id="update-form" class="modal-card">
+      <div class="modal-head"><div><span class="modal-symbol update-symbol">↗</span><div class="section-kicker">FIELD UPDATE</div><h2>Update zone counts</h2></div><button type="button" class="modal-close" data-close="update-modal" aria-label="Close">×</button></div>
+      <p class="modal-copy">Enter the latest count reported by your team at <strong id="update-zone-name">this zone</strong>.</p>
+      <input type="hidden" id="update-zone-id">
+      <div class="field-row three-fields"><div><label class="field-label" for="update-people">Inside now</label><input class="text-field" id="update-people" type="number" min="0" max="100000" required></div><div><label class="field-label" for="update-queue">In queue</label><input class="text-field" id="update-queue" type="number" min="0" max="100000" required></div><div><label class="field-label" for="update-wait">Wait <span class="field-hint">min</span></label><input class="text-field" id="update-wait" type="number" min="0" max="720" required></div></div>
+      <div class="modal-tip"><span>i</span> Counts above capacity are accepted and trigger a critical alert.</div>
+      <div class="modal-actions"><button type="button" class="button button-light" data-close="update-modal">Cancel</button><button class="button button-dark" type="submit">Save update <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal auth-modal" id="login-modal" aria-labelledby="login-title">
+    <form method="dialog" id="login-form" class="modal-card">
+      <div class="modal-head"><div><span class="modal-symbol auth-symbol">CC</span><div class="section-kicker">CROWDCLOCK OPERATOR ACCESS</div><h2 id="login-title">Sign in to CrowdClock</h2></div></div>
+      <p class="modal-copy">Sign in with the event operator account to view and update campus event data.</p>
+      <label class="field-label" for="login-username">Username</label><input class="text-field" id="login-username" name="username" autocomplete="username" required maxlength="80">
+      <label class="field-label auth-password-label" for="login-password">Password</label><input class="text-field" id="login-password" name="password" type="password" autocomplete="current-password" required>
+      <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+      <div class="modal-actions"><button class="button button-dark" id="login-button" type="submit">Sign in <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/config.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

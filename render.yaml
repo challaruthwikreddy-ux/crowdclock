@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: crowdclock-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: CROWD_CLOCK_USER
+        sync: false
+      - key: CROWD_CLOCK_PASSWORD
+        sync: false
+      - key: CROWD_CLOCK_ALLOWED_ORIGINS
+        sync: false

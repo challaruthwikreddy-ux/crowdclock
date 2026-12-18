@@ -1,0 +1,7 @@
+.git/
+.netlify/
+data/
+netlify-dist/
+target/
+*.mv.db
+*.trace.db
