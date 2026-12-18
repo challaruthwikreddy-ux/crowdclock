@@ -17,7 +17,7 @@
     <description>Live event crowd, capacity, queue and wait-time operations dashboard</description>
 
     <properties>
-        <java.version>27</java.version>
+        <java.version>25</java.version>
     </properties>
 
     <dependencies>
