@@ -9,10 +9,27 @@
     return token ? { Authorization: `Basic ${token}` } : {};
   }
 
+  function operatorSignedIn() {
+    return Boolean(sessionStorage.getItem('crowdclock.auth'));
+  }
+
+  function syncAccessControls() {
+    const signedIn = operatorSignedIn();
+    document.body.classList.toggle('view-only', !signedIn);
+    $('#operator-label').textContent = signedIn ? 'Event operator' : 'Public viewer';
+    $('#operator-status').textContent = signedIn ? 'Signed in · this tab' : 'View only · sign in to manage';
+    $('.avatar').textContent = signedIn ? 'OP' : 'VW';
+    $('#signout-button').hidden = !signedIn;
+    $('#new-event-button').innerHTML = signedIn ? '<span class="plus">+</span> New event' : 'Sign in to manage <span>→</span>';
+    $('#delete-event-button').hidden = !signedIn || state.events.length === 0;
+    $('#edit-event-button').hidden = !signedIn || !state.dashboard;
+    $('#new-zone-button').hidden = !signedIn;
+    $('#empty-add-zone').hidden = !signedIn;
+  }
+
   function requestSignIn() {
     sessionStorage.removeItem('crowdclock.auth');
-    $('#operator-status').textContent = 'Sign-in required';
-    $('#signout-button').hidden = true;
+    syncAccessControls();
     openModal('login-modal');
   }
 
@@ -86,11 +103,7 @@
 
   async function loadEvents() {
     state.events = await api('/api/events');
-    if (sessionStorage.getItem('crowdclock.auth')) {
-      $('#operator-label').textContent = 'Event operator';
-      $('#operator-status').textContent = 'Signed in · this tab';
-      $('#signout-button').hidden = false;
-    }
+    syncAccessControls();
     const select = $('#event-select');
     select.innerHTML = state.events.map((event) =>
       `<option value="${event.id}">${escapeHtml(event.name)} · ${escapeHtml(event.venue)}</option>`
@@ -100,13 +113,11 @@
       state.eventId = null;
       localStorage.removeItem('crowdclock.eventId');
       select.disabled = true;
-      $('#delete-event-button').hidden = true;
       renderNoEvent();
       return;
     }
 
     select.disabled = false;
-    $('#delete-event-button').hidden = false;
     const selectedStillExists = state.events.some((event) => String(event.id) === String(state.eventId));
     if (!selectedStillExists) state.eventId = state.events[0].id;
     select.value = String(state.eventId);
@@ -144,8 +155,10 @@
     $('#alert-empty').hidden = false;
     $('#alert-count').textContent = '0';
     $('#side-alert-count').textContent = '0';
-    $('#event-context-name').textContent = 'Create your first SRU event';
-    $('#event-context-detail').textContent = 'Add a venue, organizing school, and schedule to get started.';
+    $('#event-context-name').textContent = operatorSignedIn() ? 'Create your first SRU event' : 'No event data available yet';
+    $('#event-context-detail').textContent = operatorSignedIn()
+      ? 'Add a venue, organizing school, and schedule to get started.'
+      : 'An event operator can create the first campus workspace.';
     $('#event-category').textContent = 'SRU CAMPUS';
     $('#expected-attendance').textContent = '—';
     $('#expected-progress-bar').style.width = '0%';
@@ -164,7 +177,8 @@
     $('#new-zone-button').disabled = true;
     $('#empty-add-zone').disabled = true;
     renderChart([]);
-    setTimeout(() => openModal('event-modal'), 250);
+    syncAccessControls();
+    if (operatorSignedIn()) setTimeout(() => openModal('event-modal'), 250);
   }
 
   function renderDashboard(dashboard) {
@@ -185,7 +199,7 @@
     const scheduleStatus = $('#schedule-status');
     scheduleStatus.textContent = event.scheduleStatus || 'SCHEDULE TBD';
     scheduleStatus.className = `schedule-status ${event.scheduleStatus === 'LIVE NOW' ? 'live-now' : event.scheduleStatus === 'COMPLETED' ? 'completed' : 'upcoming'}`;
-    $('#edit-event-button').hidden = false;
+    $('#edit-event-button').hidden = !operatorSignedIn();
     $('#people-count').textContent = number.format(summary.peopleInside);
     $('#capacity-percent').textContent = number.format(summary.occupancyPercent);
     $('#capacity-used').textContent = number.format(summary.peopleInside);
@@ -239,6 +253,9 @@
       const percent = Math.max(0, zone.occupancyPercent);
       const displayStatus = zone.status === 'CRITICAL' ? 'AT CAPACITY' : zone.status === 'BUSY' ? 'BUSY' : 'STEADY';
       const waitCopy = zone.waitMinutes === 1 ? 'min' : 'min';
+      const actionControls = operatorSignedIn()
+        ? `<button class="zone-update" data-update-zone="${zone.id}" aria-label="Update ${escapeHtml(zone.name)}">Update</button><button class="zone-remove" data-delete-zone="${zone.id}" aria-label="Remove ${escapeHtml(zone.name)}" title="Remove zone">×</button>`
+        : '<span class="view-only-tag">View only</span>';
       return `
         <article class="zone-card" data-status="${zone.status}">
           <div class="zone-card-top">
@@ -250,7 +267,7 @@
           <div class="zone-details">
             <span class="zone-detail"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 10h13M4 15h16M7 20h13"/><circle cx="4" cy="10" r="1"/><circle cx="4" cy="20" r="1"/></svg><strong>${number.format(zone.queueCount)}</strong> in queue</span>
             <span class="zone-detail"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>${number.format(zone.waitMinutes)}</strong> ${waitCopy}</span>
-            <div class="zone-actions"><button class="zone-update" data-update-zone="${zone.id}" aria-label="Update ${escapeHtml(zone.name)}">Update</button><button class="zone-remove" data-delete-zone="${zone.id}" aria-label="Remove ${escapeHtml(zone.name)}" title="Remove zone">×</button></div>
+            <div class="zone-actions">${actionControls}</div>
           </div>
         </article>`;
     }).join('');
@@ -313,19 +330,18 @@
     $('#login-error').textContent = '';
     $('#login-button').disabled = true;
     try {
+      await api('/api/auth/session');
       await loadEvents();
       closeModal('login-modal');
       $('#login-form').reset();
     } catch {
       sessionStorage.removeItem('crowdclock.auth');
+      syncAccessControls();
       $('#login-error').textContent = 'Sign-in failed. Check your username and password, then try again.';
       $('#login-password').focus();
     } finally {
       $('#login-button').disabled = false;
     }
-  });
-  $('#login-modal').addEventListener('cancel', (event) => {
-    if (!sessionStorage.getItem('crowdclock.auth')) event.preventDefault();
   });
   $('#signout-button').addEventListener('click', () => {
     sessionStorage.removeItem('crowdclock.auth');
@@ -333,6 +349,7 @@
   });
 
   $('#new-event-button').addEventListener('click', () => {
+    if (!operatorSignedIn()) { openModal('login-modal'); return; }
     state.editingEventId = null;
     $('#event-form').reset();
     $('#event-form-title').textContent = 'Create a campus event';
@@ -364,6 +381,7 @@
   $('#empty-add-zone').addEventListener('click', () => openModal('zone-modal'));
   $('#refresh-button').addEventListener('click', loadDashboard);
   $('#export-button').addEventListener('click', async () => {
+    if (!operatorSignedIn()) { openModal('login-modal'); return; }
     if (!state.eventId) { showToast('Create an event before exporting.', true); return; }
     try {
       const response = await fetch(`${apiBase}/api/events/${state.eventId}/export.csv`, { headers: authHeaders() });
@@ -465,7 +483,20 @@
     if (event.key === 'r' && !event.ctrlKey && !event.metaKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) loadDashboard();
   });
 
-  loadEvents().catch((error) => {
+  async function initializeDashboard() {
+    if (operatorSignedIn()) {
+      try {
+        await api('/api/auth/session');
+      } catch {
+        sessionStorage.removeItem('crowdclock.auth');
+        syncAccessControls();
+      }
+    }
+    await loadEvents();
+  }
+
+  syncAccessControls();
+  initializeDashboard().catch((error) => {
     if (!$('#login-modal').open) showToast(error.message, true);
   });
   window.setInterval(() => { if (state.eventId && !document.hidden) loadDashboard(); }, 20000);

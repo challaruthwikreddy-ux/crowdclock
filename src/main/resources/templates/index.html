@@ -28,7 +28,7 @@
       <div class="sidebar-foot">
         <a class="campus-address" href="https://sru.edu.in/" target="_blank" rel="noopener noreferrer" aria-label="Open SR University official website"><span class="campus-pin">⌖</span><div><strong>SR University</strong><small>Ananthasagar · Warangal</small></div></a>
         <div class="data-note"><span class="note-icon">i</span><div><strong>Student project</strong><p>Independent prototype · not an official SR University service.</p></div></div>
-        <div class="sidebar-user"><div class="avatar">OP</div><div><strong id="operator-label">Event operator</strong><small id="operator-status">Sign-in required</small></div><button class="signout-button" id="signout-button" type="button" hidden>Sign out</button></div>
+        <div class="sidebar-user"><div class="avatar">VW</div><div><strong id="operator-label">Public viewer</strong><small id="operator-status">View only · sign in to manage</small></div><button class="signout-button" id="signout-button" type="button" hidden>Sign out</button></div>
       </div>
     </aside>
 
@@ -38,8 +38,8 @@
         <div class="topbar-actions">
           <label class="event-select-wrap"><span class="sr-only">Select event</span><svg viewBox="0 0 24 24"><path d="M8 2v4m8-4v4M4 9h16M5 4h14a1 1 0 0 1 1 1v15H4V5a1 1 0 0 1 1-1Z"/></svg><select id="event-select" aria-label="Select event"></select><span class="select-chevron">⌄</span></label>
           <button class="button button-light" id="export-button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span>Export</span></button>
-          <button class="delete-event-button" id="delete-event-button" title="Delete selected event" aria-label="Delete selected event"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>
-          <button class="button button-dark" id="new-event-button"><span class="plus">+</span> New event</button>
+          <button class="delete-event-button" id="delete-event-button" title="Delete selected event" aria-label="Delete selected event" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>
+          <button class="button button-dark" id="new-event-button">Sign in to manage <span>→</span></button>
         </div>
       </header>
 
@@ -51,7 +51,7 @@
 
         <aside class="prototype-notice" aria-label="Project and campus safety notice">
           <span class="notice-mark" aria-hidden="true">i</span>
-          <div><strong>Independent student prototype</strong><p>CrowdClock is not an official SR University service. Follow approved event and campus safety procedures; record aggregate counts only, with no names or student IDs.</p></div>
+          <div><strong>Independent student prototype</strong><p>Anyone can view this public dashboard. Operator sign-in is required to create or change event data. Follow approved campus procedures; record aggregate counts only, with no names or student IDs.</p></div>
           <nav class="notice-links" aria-label="SR University references"><a href="https://sru.edu.in/code_of_conduct.php" target="_blank" rel="noopener noreferrer">Code of Conduct <span aria-hidden="true">↗</span></a><a href="https://www.sru.edu.in/sruadmissions/Login/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy <span aria-hidden="true">↗</span></a></nav>
         </aside>
 
@@ -60,7 +60,7 @@
           <div class="event-context-info"><span class="category-chip" id="event-category">CAMPUS EVENT</span><span class="event-context-detail" id="event-context-detail">Venue · school · schedule</span></div>
           <div class="event-context-expected"><small>EXPECTED ATTENDANCE</small><strong id="expected-attendance">—</strong><div class="expected-progress"><span id="expected-progress-bar"></span></div><em id="expected-progress-text">— on site</em></div>
           <span class="schedule-status upcoming" id="schedule-status">UPCOMING</span>
-          <button class="edit-event-button" id="edit-event-button" aria-label="Edit selected event">Edit details</button>
+          <button class="edit-event-button" id="edit-event-button" aria-label="Edit selected event" hidden>Edit details</button>
         </section>
 
         <section class="metric-grid" aria-label="Event crowd summary">
@@ -86,9 +86,9 @@
         </section>
 
         <section class="zones-section" id="zones">
-          <div class="zones-heading"><div><div class="section-kicker">ON THE GROUND</div><h2>Zone pulse <span id="zone-total" class="subtle-count">0 zones</span></h2></div><div class="zones-actions"><div class="status-key"><span class="key-item"><i class="key-steady"></i> Steady</span><span class="key-item"><i class="key-busy"></i> Busy</span><span class="key-item"><i class="key-critical"></i> At capacity</span></div><button class="button button-outline" id="new-zone-button"><span class="plus">+</span> Add zone</button></div></div>
+          <div class="zones-heading"><div><div class="section-kicker">ON THE GROUND</div><h2>Zone pulse <span id="zone-total" class="subtle-count">0 zones</span></h2></div><div class="zones-actions"><div class="status-key"><span class="key-item"><i class="key-steady"></i> Steady</span><span class="key-item"><i class="key-busy"></i> Busy</span><span class="key-item"><i class="key-critical"></i> At capacity</span></div><button class="button button-outline" id="new-zone-button" hidden><span class="plus">+</span> Add zone</button></div></div>
           <div class="zone-grid" id="zone-grid"></div>
-          <div class="empty-zones" id="empty-zones" hidden><div class="empty-illustration">⌖</div><strong>No zones on the board yet</strong><span>Add a gate, stage, food area, or any place you want to monitor.</span><button class="button button-dark" id="empty-add-zone">+ Add your first zone</button></div>
+          <div class="empty-zones" id="empty-zones" hidden><div class="empty-illustration">⌖</div><strong>No zones on the board yet</strong><span>Add a gate, stage, food area, or any place you want to monitor.</span><button class="button button-dark" id="empty-add-zone" hidden>+ Add your first zone</button></div>
         </section>
 
         <footer class="page-footer"><span>© CrowdClock · Independent student project · Not an official university service</span><span>Ananthasagar, Hasanparthy, Warangal, Telangana</span></footer>
@@ -132,11 +132,11 @@
   <dialog class="modal auth-modal" id="login-modal" aria-labelledby="login-title">
     <form method="dialog" id="login-form" class="modal-card">
       <div class="modal-head"><div><span class="modal-symbol auth-symbol">CC</span><div class="section-kicker">CROWDCLOCK OPERATOR ACCESS</div><h2 id="login-title">Sign in to CrowdClock</h2></div></div>
-      <p class="modal-copy">Sign in with the event operator account to view and update campus event data.</p>
+      <p class="modal-copy">Sign in with the event operator account to create or update campus event data. The public crowd overview stays available without signing in.</p>
       <label class="field-label" for="login-username">Username</label><input class="text-field" id="login-username" name="username" autocomplete="username" required maxlength="80">
       <label class="field-label auth-password-label" for="login-password">Password</label><input class="text-field" id="login-password" name="password" type="password" autocomplete="current-password" required>
       <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
-      <div class="modal-actions"><button class="button button-dark" id="login-button" type="submit">Sign in <span>→</span></button></div>
+      <div class="modal-actions"><button class="button button-light" type="button" data-close="login-modal">Continue in public view</button><button class="button button-dark" id="login-button" type="submit">Sign in <span>→</span></button></div>
     </form>
   </dialog>
 
@@ -144,4 +144,4 @@
   <script src="/config.js" defer></script>
   <script src="/js/app.js" defer></script>
 </body>
-</html>
+</html>\n

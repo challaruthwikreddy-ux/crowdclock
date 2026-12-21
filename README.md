@@ -13,7 +13,7 @@ CrowdClock is an independent Java full-stack student project with a campus event
 - Raises alerts when a zone reaches 80% capacity or an active queue reaches a 20-minute wait. Capacity at 100% or above is critical.
 - Charts recent crowd snapshots and exports the selected event's current zone report to CSV.
 - Refreshes the dashboard every 20 seconds and stores event data in a local H2 database.
-- Requires an event-operator sign-in before accessing dashboard data or changing it.
+- The event and crowd dashboard is public and read-only. Event operators must sign in to create, edit, or delete events and zones, update counts, or export reports.
 
 The first launch creates sample workspaces for an Innovation & Research Expo and a Campus Cultural Evening. School names and campus address follow SR University's public website; sample crowd figures and some campus zone names are demonstration data. Counts are manually entered by operators. Do not record names, student IDs, or other personal information. This prototype does not replace approved event permissions, occupancy limits, emergency procedures, or campus safety staff; sensor integrations and operator accounts are not included.
 
@@ -21,7 +21,7 @@ SRU reference pages: [About SR University](https://sru.edu.in/about/), [Schools]
 
 ## Stack
 
-- Java 27 and Spring Boot 4.2.0
+- Java 25 and Spring Boot 4.2.0
 - Spring MVC REST API and Thymeleaf page delivery
 - Spring Data JPA and file-backed H2 database
 - HTML, CSS, and JavaScript frontend served by the Java application
@@ -66,7 +66,7 @@ The Netlify build publishes only the HTML, CSS, and JavaScript frontend. The Spr
 
 Render's free web service sleeps after 15 minutes without traffic and may take about a minute to wake. Neon Free is $0/month within its quotas (including 1 GB database storage and 100 compute-hours per month); its database compute sleeps after five idle minutes. Review [Render free-tier limits](https://render.com/docs/free) and [Neon plan limits](https://neon.com/docs/introduction/plans) before using it for live event operations. Netlify's long-lived server runtime currently runs Node.js, so it cannot host this Spring Boot backend; see [Netlify Server's runtime requirements](https://docs.netlify.com/build/server/get-started/).
 
-The public API uses one shared operator account. Everyone who has that account can read and change the same event workspaces; create a strong production password and share it only with authorized event staff. Do not use this prototype as an official safety, emergency, or occupancy-control system.
+Event lists and crowd dashboards are publicly readable. Create, update, and delete operations and CSV exports require the shared operator account. Anyone with that account can change the same event workspaces, so keep its production password private and share it only with authorized event staff. Do not use this prototype as an official safety, emergency, or occupancy-control system.
 
 ## Main API
 
@@ -84,4 +84,4 @@ The public API uses one shared operator account. Everyone who has that account c
 
 ## Operating assumptions
 
-Crowd counts and wait estimates are operator-reported. The browser polls the Java API every 20 seconds, so updates from one operator appear for other open dashboards on the next refresh. This build does not include authentication, sensor input, or WebSocket push; add those before deploying the dashboard to a public network.
+Crowd counts and wait estimates are operator-reported. The browser polls the Java API every 20 seconds, so updates appear on open public dashboards after the next refresh. Operator sign-in protects write operations and CSV export. This build does not include individual operator accounts, sensor input, or WebSocket push.\n
